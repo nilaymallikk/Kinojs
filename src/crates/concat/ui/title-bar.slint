@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // SPDX-FileCopyrightText: 2026 Jareer Abdullah and Concat contributors
 
+import { DirectorButton } from "director.slint";
 import { I18n } from "i18n.slint";
 import { Theme } from "theme/theme.slint";
 import { Glyph, Icon } from "icons.slint";
@@ -169,6 +170,7 @@ export component TitleBar inherits Rectangle {
     /// A view was picked from the add-panel list.
     callback add-pane(kind: PaneKind);
     callback export-clicked();
+    callback director-clicked();
 
     height: 32px;
     // The window's ground, not a panel's: the strip is the frame the panes
@@ -341,6 +343,11 @@ export component TitleBar inherits Rectangle {
             alignment: center;
             padding-left: 4px;
 
+            DirectorButton { label: "AI Director"; clicked => { root.director-clicked(); } }
+        }
+        if !root.minimal && !root.covered: VerticalLayout {
+            alignment: center;
+            padding-left: 6px;
             export-button := Rectangle {
                 width: label.width + icon.width + 26px;
                 height: 24px;
