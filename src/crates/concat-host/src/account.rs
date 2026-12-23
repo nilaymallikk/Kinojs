@@ -400,7 +400,7 @@ pub enum Store {
 
 /// The name the sign-in is kept under in the system's store.
 #[cfg(any(target_os = "macos", windows))]
-const KEPT_AS: &str = "app.concat.editor.hub";
+const KEPT_AS: &str = "studio.kinojs.editor.hub";
 
 impl Store {
     /// The store for this machine; `dirs` is where the file goes on a
