@@ -1,8 +1,7 @@
 node_modules/
-/dist/
-/release/
+dist/
+release/
+*.log
+.env*
 __pycache__/
-*.py[cod]
-.env
-.env.*
-!.env.example
+*.pyc

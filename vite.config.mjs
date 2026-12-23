@@ -1,2 +1,2 @@
 import tailwind from '@tailwindcss/vite'
-export default {base:'./', plugins:[tailwind()]}
+export default { base: './', plugins: [tailwind()] }
