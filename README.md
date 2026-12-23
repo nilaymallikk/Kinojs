@@ -1,12 +1,12 @@
 # Kinojs
 
-Kinojs is maintained by [Nilay Mallik](https://github.com/nilaymallikk).
+Kinojs is a Rust-first documentary and explainer video editor maintained by [Nilay Mallik](https://github.com/nilaymallikk).
 
-A Fedora-first native AI documentary and explainer video editor built on [Concat](https://github.com/jub0t/Concat) (`08b59d72`). The desktop application uses Rust, Slint, wgpu, and FFmpeg. The Kinojs Linux distribution target is **x86_64 AppImage only**.
+The native desktop editor uses Rust, Slint, wgpu and FFmpeg. Python 3 runs the optional AI Director planner. Kinojs targets Fedora first and ships as an **x86_64 AppImage**.
 
 ## Try the native editor
 
-Download the [x86_64 AppImage](https://github.com/nilaymallikk/Kinojs/raw/refs/heads/kinojs-native/release/Kinojs-x86_64.AppImage) and [checksum](release/SHA256SUMS) built from [this source snapshot](https://github.com/nilaymallikk/Kinojs/tree/c9603ab2cd01e4ff26a2c42b6526141614bfd4fb). The previous Electron editor is archived under `v0.1.0`. If downloaded through Git LFS, run `git lfs pull` first. Make the AppImage executable and launch it from your file manager. Python 3 is required for Director. A system FFmpeg executable is required for the optional thumbnail preview.
+Download the [x86_64 AppImage](https://github.com/nilaymallikk/Kinojs/raw/refs/heads/main/release/Kinojs-x86_64.AppImage) and [checksum](release/SHA256SUMS) built from [this source snapshot](https://github.com/nilaymallikk/Kinojs/tree/c9603ab2cd01e4ff26a2c42b6526141614bfd4fb). The [previous Electron editor](https://github.com/nilaymallikk/Kinojs/tree/43c573557d7dc19e4663188401e7b13d7271a657) is archived under `v0.1.0`. If downloaded through Git LFS, run `git lfs pull` first. Make the AppImage executable and launch it from your file manager. Python 3 is required for Director. A system FFmpeg executable is required for the optional thumbnail preview.
 
 1. Create a project, set its aspect ratio and open **AI Director** in the title bar. Choose 16:9 for a documentary or 9:16 for a short.
 2. Use **Folder** or the media bin to import a voice recording and visuals. Number images in the intended order. Name the narration file `voiceover.wav` or `narration.mp3`.
@@ -42,4 +42,4 @@ On an active Linux desktop, run `scripts/verify-kinojs.sh` with FFmpeg, ffprobe 
 
 This branch preserves the upstream engine, project format, and edit history while giving Kinojs its own application identity, preferences, model storage, automation endpoint, and release feed. Keep a backup when opening projects from another version.
 
-This is an independent modified version. Concat and its marks belong to their respective owners. Original notices, [AGPL license](LICENSE), [third-party credits](THIRD_PARTY_NOTICES.md), and [upstream documentation](UPSTREAM.md) are preserved.
+Kinojs is based on [Concat](https://github.com/jub0t/Concat/tree/08b59d72020972f5a4b31b2aa9c2ca268c5fdb25). The [upstream fork](https://github.com/nilaymallikk/Concat) tracks the original project separately. This is an independent modified version. Concat and its marks belong to their respective owners. Original notices, [AGPL license](LICENSE), [third-party credits](THIRD_PARTY_NOTICES.md), and [upstream documentation](UPSTREAM.md) are preserved.

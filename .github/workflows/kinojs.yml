@@ -2,7 +2,7 @@ name: Kinojs AppImage
 on:
   workflow_dispatch:
   push:
-    branches: [kinojs-native]
+    branches: [main, kinojs-native]
     paths: ['src/**', 'director/**', 'scripts/kinojs-appimage.sh', '.github/workflows/kinojs.yml']
 permissions:
   contents: read
