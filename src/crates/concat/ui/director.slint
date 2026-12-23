@@ -7,7 +7,7 @@ export component DirectorButton inherits Rectangle {
     in property <bool> primary;
     callback clicked();
     height: 26px;
-    width: caption.preferred-width + 22px;
+    width: caption.preferred-width + 20px;
     border-radius: 5px;
     background: primary ? (hit.has-hover ? #926cf7 : #7448df) : (hit.has-hover ? Theme.field-hover : Theme.field);
     caption := Text {
@@ -20,15 +20,16 @@ export component DirectorButton inherits Rectangle {
     }
     hit := TouchArea { mouse-cursor: pointer; clicked => { root.clicked(); } }
 }
+
 export component Director inherits Rectangle {
     in property <string> status;
     in property <[string]> models;
     in property <bool> running;
     in property <bool> paused;
     in property <bool> covered;
-    callback action(string,string,string,string,string,bool);
+    callback action(string, string, string, string, string, bool);
     property <bool> review: true;
-    function send(op:string) {
+    function send(op: string) {
         root.action(op, provider.current-value, model.text, style.current-value, prompt.text, root.review);
     }
     Timer {
@@ -36,27 +37,68 @@ export component Director inherits Rectangle {
         running: root.running && !root.covered;
         triggered => { root.send("tick"); }
     }
-    height: 113px;
+    clip: true;
+    height: self.visible ? 116px : 0px;
+    preferred-height: self.visible ? 116px : 0px;
     background: Theme.panel;
     VerticalLayout {
-        padding: 9px; spacing: 5px;
+        padding: 9px;
+        spacing: 5px;
         HorizontalLayout {
-            spacing: 7px; alignment: start;
-            Text {text: "Kinojs  /  AI Director"; font-weight: 700; color: Theme.fg; vertical-alignment: center; width: 142px;}
+            spacing: 6px;
+            alignment: start;
+            Text {
+                text: "Kinojs / AI Director";
+                font-weight: 700;
+                color: Theme.fg;
+                vertical-alignment: center;
+                width: 132px;
+            }
             provider := ComboBox {
-                width: 128px;
+                width: 118px;
                 model: ["Local", "Codex", "Claude", "Pi", "Antigravity", "Ollama", "API"];
                 selected(value) => { model.text = ""; root.send("models"); }
             }
-            ComboBox { width: 186px; model: root.models; selected(value) => { model.text = value; } }
-            model := LineEdit { width: 170px; placeholder-text: "Model ID or default"; }
+            ComboBox {
+                width: 176px;
+                model: root.models;
+                selected(value) => { model.text = value; }
+            }
+            model := LineEdit {
+                width: 158px;
+                placeholder-text: "Model ID or default";
+            }
             DirectorButton { label: "Refresh"; clicked => { root.send("models"); } }
-            style := ComboBox { width: 120px; model: ["Socrates", "Archive", "Explainer", "Short"]; }
-            DirectorButton { label: root.review ? "Review each" : "Auto apply"; clicked => { root.review = !root.review; } }
+            style := ComboBox {
+                width: 146px;
+                model: [
+                    "Socrates",
+                    "Dostoevsky",
+                    "Vox Explainer",
+                    "Archive",
+                    "Historical Maps",
+                    "Cinematic Biography",
+                    "Short"
+                ];
+            }
+            DirectorButton {
+                label: root.review ? "Review each" : "Auto apply";
+                clicked => { root.review = !root.review; }
+            }
+            DirectorButton { label: "Folder"; clicked => { root.send("folder"); } }
+            DirectorButton { label: "Script"; clicked => { root.send("script"); } }
+            DirectorButton { label: "Voice"; clicked => { root.send("voiceover"); } }
+            DirectorButton { label: "YouTube"; clicked => { root.send("youtube"); } }
         }
         HorizontalLayout {
-            spacing: 7px;
-            prompt := LineEdit { horizontal-stretch: 1; placeholder-text: provider.current-value == "Local" ? "Empty for bin rough cut, or Title: Athens, Zoom 8%, Volume 60%" : "Plan edits · sends instructions, clip names and bin metadata to provider"; accepted => { root.send("plan"); } }
+            spacing: 6px;
+            prompt := LineEdit {
+                horizontal-stretch: 1;
+                placeholder-text: provider.current-value == "Local"
+                    ? "Empty for rough cut, Title: Athens, Zoom 8%, Volume 60%, or topic for Script/Voice"
+                    : "Direct edits, topic for Script/Voice, or notes for YouTube Ready";
+                accepted => { root.send("plan"); }
+            }
             DirectorButton { label: "Plan"; primary: true; clicked => { root.send("plan"); } }
             if root.running: DirectorButton { label: "Apply"; clicked => { root.send("approve"); } }
             if root.running: DirectorButton { label: "Skip"; clicked => { root.send("skip"); } }
@@ -65,6 +107,13 @@ export component Director inherits Rectangle {
             DirectorButton { label: "Undo step"; clicked => { root.send("undo"); } }
             DirectorButton { label: "Undo run"; clicked => { root.send("rollback"); } }
         }
-        Text { text: root.status == "" ? "Import your assets into Media. Review each edit before it reaches the timeline." : root.status; overflow: elide; color: Theme.fg-muted; font-size: 12px; }
+        Text {
+            text: root.status == ""
+                ? "Import a folder or Media assets, pick a locked template and model, then Plan, Script, Voice, or YouTube Ready."
+                : root.status;
+            overflow: elide;
+            color: Theme.fg-muted;
+            font-size: 12px;
+        }
     }
 }

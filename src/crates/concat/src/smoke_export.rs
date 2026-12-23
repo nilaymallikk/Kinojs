@@ -39,6 +39,7 @@ enum Step {
     /// The project is open: waiting for the clip to be probed into the bin.
     Place,
     /// The clip is on its way to the timeline: Export once it is there.
+    Director,
     Export,
     /// The export is running.
     Watch,
@@ -49,6 +50,7 @@ impl Step {
         match self {
             Step::Make => "the project to open",
             Step::Place => "the clip to reach the bin",
+            Step::Director => "the Director rough cut",
             Step::Export => "the clip to reach the timeline",
             Step::Watch => "the export to end",
         }
@@ -88,11 +90,36 @@ pub(crate) fn drive(clip: PathBuf) -> slint::Timer {
                     Step::Place => {
                         let first = doc_view::bin(studio.doc()).next().map(|(id, _)| id.to_string());
                         first.map(|id| {
+                            if std::env::var_os("KINO_SMOKE_DIRECTOR").is_some() {
+                                studio.direct("plan","Local","","Socrates","rough cut",true);
+                                return Step::Director;
+                            }
                             studio.media.selected.clear();
                             studio.media.selected.insert(id);
                             studio.handle(Msg::Media(MediaMsg::AddSelectedAtPlayhead));
                             Step::Export
                         })
+                    }
+                    Step::Director => {
+                        studio.direct("tick","Local","","Socrates","",true);
+                        if !doc_view::items(studio.doc()).is_empty() {
+                            fail("Director changed the project before approval");
+                        }
+                        studio.direct("approve","Local","","Socrates","",true);
+                        if doc_view::items(studio.doc()).is_empty() {
+                            None
+                        } else {
+                            studio.direct("rollback","Local","","Socrates","",true);
+                            if !doc_view::items(studio.doc()).is_empty() {
+                                fail("Director rollback failed");
+                            }
+                            studio.redo();
+                            if doc_view::items(studio.doc()).is_empty() {
+                                fail("Director redo failed");
+                            }
+                            log::info!("smoke: Director review, placement, undo and redo passed");
+                            Some(Step::Export)
+                        }
                     }
                     Step::Export => (!doc_view::items(studio.doc()).is_empty()).then(|| {
                         studio.handle(Msg::Export(ExportMsg::Open));

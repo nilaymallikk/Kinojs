@@ -34,8 +34,20 @@ impl Studio {
         app.set_director_running(self.director.running());
         app.set_director_paused(self.director.paused());
         if app.get_director_models().row_count() != self.director.models.len()
-            || self.director.models.iter().enumerate().any(|(i,m)| app.get_director_models().row_data(i).as_deref()!=Some(m.as_str())) {
-            app.set_director_models(slint::ModelRc::new(slint::VecModel::from(self.director.models.iter().map(SharedString::from).collect::<Vec<_>>())));
+            || self
+                .director
+                .models
+                .iter()
+                .enumerate()
+                .any(|(i, m)| app.get_director_models().row_data(i).as_deref() != Some(m.as_str()))
+        {
+            app.set_director_models(slint::ModelRc::new(slint::VecModel::from(
+                self.director
+                    .models
+                    .iter()
+                    .map(SharedString::from)
+                    .collect::<Vec<_>>(),
+            )));
         }
         // The tray's three menu labels and the tooltips' bare-letter
         // hints, spelled from the keymap so a rebind moves the words
