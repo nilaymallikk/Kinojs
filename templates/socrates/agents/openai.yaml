@@ -1,0 +1,4 @@
+interface:
+  display_name: "Socrates Documentary"
+  short_description: "Create illustrated historical documentaries in the V12 style"
+  default_prompt: "Use $socrates-documentary to create a V12-style film with purposeful gestures, varied framing, discovery-led scenes and contrasting sound environments. Preserve approved narration and timing."
