@@ -1,0 +1,42 @@
+name: Kinojs AppImage
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, kinojs-native]
+    paths: ['src/**', 'director/**', 'scripts/kinojs-appimage.sh', '.github/workflows/kinojs.yml']
+permissions:
+  contents: read
+concurrency:
+  group: kinojs-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  appimage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    env:
+      CARGO_BUILD_JOBS: 4
+      CARGO_PROFILE_QUICK_INCREMENTAL: 'false'
+      CARGO_PROFILE_QUICK_BUILD_OVERRIDE_OPT_LEVEL: '0'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Native build libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libfontconfig1-dev libfreetype6-dev libxkbcommon-dev libgl1-mesa-dev libgtk-3-dev libasound2-dev libclang-dev cmake libxkbcommon-x11-0 xvfb
+          cd src && rustup show active-toolchain
+      - run: python3 -B -m unittest discover director
+      - run: scripts/kinojs-appimage.sh
+      - run: xvfb-run -a dist/Kinojs-x86_64.AppImage --appimage-extract-and-run --smoke
+      - name: Smoke test live AI Director review, rollback, redo and MP4 export
+        run: |
+          sudo apt-get install -y ffmpeg
+          tmp=$(mktemp -d)
+          ffmpeg -v error -f lavfi -i testsrc2=size=640x360:rate=30 -f lavfi -i sine=frequency=426 -t 2 -c:v libx264 -pix_fmt yuv420p -c:a aac "$tmp/fixture.mp4"
+          KINO_SMOKE_DIRECTOR=1 xvfb-run -a dist/Kinojs-x86_64.AppImage --appimage-extract-and-run --smoke-export "$tmp/fixture.mp4"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Kinojs-x86_64
+          path: dist/
+          if-no-files-found: error
