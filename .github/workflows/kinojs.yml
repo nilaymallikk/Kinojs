@@ -18,7 +18,7 @@ jobs:
       CARGO_PROFILE_QUICK_INCREMENTAL: 'false'
       CARGO_PROFILE_QUICK_BUILD_OVERRIDE_OPT_LEVEL: '0'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - name: Native build libraries
@@ -35,7 +35,7 @@ jobs:
           tmp=$(mktemp -d)
           ffmpeg -v error -f lavfi -i testsrc2=size=640x360:rate=30 -f lavfi -i sine=frequency=426 -t 2 -c:v libx264 -pix_fmt yuv420p -c:a aac "$tmp/fixture.mp4"
           KINO_SMOKE_DIRECTOR=1 xvfb-run -a dist/Kinojs-x86_64.AppImage --appimage-extract-and-run --smoke-export "$tmp/fixture.mp4"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: Kinojs-x86_64
           path: dist/
