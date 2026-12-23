@@ -4,7 +4,7 @@ A Fedora-first native AI documentary and explainer video editor built on [Concat
 
 ## Try the native editor
 
-Use the x86_64 AppImage on the `kinojs-native` branch. The previous Electron editor remains on `main`. If downloaded through Git LFS, run `git lfs pull` first. Make the AppImage executable and launch it from your file manager. Python 3 is required for Director. A system FFmpeg executable is required for the optional thumbnail preview.
+Download the [x86_64 AppImage](https://github.com/nilaymallikk/Kinojs/raw/refs/heads/kinojs-native/release/Kinojs-x86_64.AppImage) and [checksum](release/SHA256SUMS) built from `081957fc`. The previous Electron editor remains on `main`. If downloaded through Git LFS, run `git lfs pull` first. Make the AppImage executable and launch it from your file manager. Python 3 is required for Director. A system FFmpeg executable is required for the optional thumbnail preview.
 
 1. Create a project, set its aspect ratio and open **AI Director** in the title bar. Choose 16:9 for a documentary or 9:16 for a short.
 2. Use **Folder** or the media bin to import a voice recording and visuals. Number images in the intended order. Name the narration file `voiceover.wav` or `narration.mp3`.
