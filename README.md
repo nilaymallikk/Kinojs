@@ -1,12 +1,34 @@
-# Kinojs
+<p align="center">
+  <img src="assets/icons/kinojs.png" alt="Kinojs logo" width="112">
+</p>
 
-The native desktop editor uses Rust, Slint, wgpu and FFmpeg. Python 3 runs the optional AI Director planner. Kinojs targets Fedora first and ships as an **x86_64 AppImage**.
+<h1 align="center">Kinojs</h1>
+
+<p align="center">A native Linux video editor for documentaries, explainers and shorts.</p>
+
+<p align="center">
+  <a href="https://github.com/nilaymallikk/Kinojs/releases/latest/download/Kinojs-x86_64.AppImage"><strong>Download AppImage for Linux x86_64</strong></a> ·
+  <a href="https://github.com/nilaymallikk/Kinojs/releases/latest/download/SHA256SUMS">SHA256SUMS</a> ·
+  <a href="https://github.com/nilaymallikk/Kinojs/releases/latest">Release notes</a>
+</p>
+
+Start with a voiceover and a folder of images. AI Director can arrange a rough cut to match the narration. Review each shot, adjust framing and timing on the timeline, and export your edit. Local planning works without a model account.
 
 ![Kinojs on Fedora showing the Socrates documentary, media bin, layered timeline and transform inspector](docs/images/kinojs-socrates.png)
 
-## Try the native editor
+## Run on Linux
 
-Download the [x86_64 AppImage](https://github.com/nilaymallikk/Kinojs/raw/refs/heads/main/release/Kinojs-x86_64.AppImage) and [checksum](release/SHA256SUMS) built from [this source snapshot](https://github.com/nilaymallikk/Kinojs/tree/c9603ab2cd01e4ff26a2c42b6526141614bfd4fb). The [previous Electron editor](https://github.com/nilaymallikk/Kinojs/tree/43c573557d7dc19e4663188401e7b13d7271a657) is archived under `v0.1.0`. If downloaded through Git LFS, run `git lfs pull` first. Make the AppImage executable and launch it from your file manager. Python 3 is required for Director. A system FFmpeg executable is required for the optional thumbnail preview.
+Kinojs targets Fedora on x86_64. Download the AppImage and checksum above, then run these commands in the download folder.
+
+```bash
+sha256sum -c SHA256SUMS &&
+chmod +x Kinojs-x86_64.AppImage &&
+./Kinojs-x86_64.AppImage
+```
+
+The AppImage runs directly. Install Python 3 to use AI Director and FFmpeg for the optional thumbnail preview. Back up projects before opening them in a different version.
+
+## First edit
 
 1. Create a project, set its aspect ratio and open **AI Director** in the title bar. Choose 16:9 for a documentary or 9:16 for a short.
 2. Use **Folder** or the media bin to import a voice recording and visuals. Number images in the intended order. Name the narration file `voiceover.wav` or `narration.mp3`.
@@ -28,18 +50,20 @@ Seven built-in style presets control shot length, pan, zoom and guidance. To cus
 - **Voice** uses ElevenLabs credits when `ELEVENLABS_API_KEY` is configured. Optional settings are `ELEVENLABS_VOICE_ID` and `ELEVENLABS_MODEL_ID`. A nonempty prompt takes precedence over the script, so clear the prompt to use the script.
 - **YouTube Ready** writes draft titles, chapters, descriptions, tags and thumbnail concepts under `kinojs-youtube/`. The optional preview crops the first available still to 1280×720. Verify rights, facts and chapter times. Nothing is uploaded.
 
-## Build AppImage (Linux x86_64)
+## Build the AppImage from source
+
+The editor uses Rust, Slint, wgpu and FFmpeg. From the repository root on Linux x86_64, run
 
 ```bash
 scripts/kinojs-appimage.sh
 ```
 
-Output: `dist/Kinojs-x86_64.AppImage` and `dist/SHA256SUMS`.
+The build creates `dist/Kinojs-x86_64.AppImage` and `dist/SHA256SUMS`.
 
 On an active Linux desktop, run `scripts/verify-kinojs.sh` with FFmpeg, ffprobe and Python 3 installed. It checks the packaged checksum, opens the editor in a temporary profile, exercises Director review and undo, exports a short fixture and decodes both tracks. Pass the AppImage path as the first argument to check another build alongside its SHA256SUMS.
 
 ## Licensing & Attribution
 
-This branch preserves the upstream engine, project format, and edit history while giving Kinojs its own application identity, preferences, model storage, automation endpoint, and release feed. Keep a backup when opening projects from another version.
+This branch preserves the upstream engine, project format, and edit history while giving Kinojs its own application identity, preferences, model storage, automation endpoint, and release feed.
 
 Kinojs is based on [Concat](https://github.com/jub0t/Concat/tree/08b59d72020972f5a4b31b2aa9c2ca268c5fdb25). The [upstream fork](https://github.com/nilaymallikk/Concat) tracks the original project separately. This is an independent modified version. Concat and its marks belong to their respective owners. Original notices, [AGPL license](LICENSE), [third-party credits](THIRD_PARTY_NOTICES.md), and [upstream documentation](UPSTREAM.md) are preserved.
