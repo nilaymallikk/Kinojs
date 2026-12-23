@@ -9,6 +9,7 @@
 // it. The files live with the title painter (concat-text/fonts), which
 // embeds the same five so a title is set in the face the interface is.
 // Licensed under the SIL Open Font License; see LICENSE-HankenGrotesk.txt.
+import { Director } from "director.slint";
 import { I18n } from "i18n.slint";
 import "../../concat-text/fonts/HankenGrotesk-Regular.ttf";
 import "../../concat-text/fonts/HankenGrotesk-Medium.ttf";
@@ -441,6 +442,12 @@ export component App inherits Window {
     callback model-choose-file(id: string);
 
     callback open-settings();
+    property <bool> director-visible;
+    in property <bool> director-running;
+    in property <bool> director-paused;
+    in property <string> director-status;
+    in property <[string]> director-models;
+    callback direct(string,string,string,string,string,bool);
     callback export-clicked();
 
     /// The project sheet, opened from the Details panel.
@@ -794,9 +801,19 @@ export component App inherits Window {
                     }
                 }
                 add-pane(kind) => { Editor.dock-add(kind); }
+                director-clicked => { root.director-visible = !root.director-visible; }
                 export-clicked => { root.export-clicked(); }
             }
 
+            if !root.on-start: Director {
+                visible: root.director-visible && !Editor.preview-full;
+                running: root.director-running;
+                paused: root.director-paused;
+                covered: root.sheet-up || !self.visible;
+                status: root.director-status;
+                models: root.director-models;
+                action(op, provider, model, style, prompt, review) => { root.direct(op,provider,model,style,prompt,review); }
+            }
             if root.on-start: StartScreen {
                 vertical-stretch: 1;
 

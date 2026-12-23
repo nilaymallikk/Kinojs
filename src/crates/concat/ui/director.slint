@@ -1,0 +1,70 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+import { Theme } from "theme/theme.slint";
+import { ComboBox, LineEdit } from "std-widgets.slint";
+
+export component DirectorButton inherits Rectangle {
+    in property <string> label;
+    in property <bool> primary;
+    callback clicked();
+    height: 26px;
+    width: caption.preferred-width + 22px;
+    border-radius: 5px;
+    background: primary ? (hit.has-hover ? #926cf7 : #7448df) : (hit.has-hover ? Theme.field-hover : Theme.field);
+    caption := Text {
+        text: root.label;
+        color: root.primary ? white : Theme.fg;
+        font-size: 12px;
+        font-weight: 600;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+    }
+    hit := TouchArea { mouse-cursor: pointer; clicked => { root.clicked(); } }
+}
+export component Director inherits Rectangle {
+    in property <string> status;
+    in property <[string]> models;
+    in property <bool> running;
+    in property <bool> paused;
+    in property <bool> covered;
+    callback action(string,string,string,string,string,bool);
+    property <bool> review: true;
+    function send(op:string) {
+        root.action(op, provider.current-value, model.text, style.current-value, prompt.text, root.review);
+    }
+    Timer {
+        interval: 320ms;
+        running: root.running && !root.covered;
+        triggered => { root.send("tick"); }
+    }
+    height: 113px;
+    background: Theme.panel;
+    VerticalLayout {
+        padding: 9px; spacing: 5px;
+        HorizontalLayout {
+            spacing: 7px; alignment: start;
+            Text {text: "Kinojs  /  AI Director"; font-weight: 700; color: Theme.fg; vertical-alignment: center; width: 142px;}
+            provider := ComboBox {
+                width: 128px;
+                model: ["Local", "Codex", "Claude", "Pi", "Antigravity", "Ollama", "API"];
+                selected(value) => { model.text = ""; root.send("models"); }
+            }
+            ComboBox { width: 186px; model: root.models; selected(value) => { model.text = value; } }
+            model := LineEdit { width: 170px; placeholder-text: "Model ID or default"; }
+            DirectorButton { label: "Refresh"; clicked => { root.send("models"); } }
+            style := ComboBox { width: 120px; model: ["Socrates", "Archive", "Explainer", "Short"]; }
+            DirectorButton { label: root.review ? "Review each" : "Auto apply"; clicked => { root.review = !root.review; } }
+        }
+        HorizontalLayout {
+            spacing: 7px;
+            prompt := LineEdit { horizontal-stretch: 1; placeholder-text: provider.current-value == "Local" ? "Empty for bin rough cut, or Title: Athens, Zoom 8%, Volume 60%" : "Plan edits · sends instructions, clip names and bin metadata to provider"; accepted => { root.send("plan"); } }
+            DirectorButton { label: "Plan"; primary: true; clicked => { root.send("plan"); } }
+            if root.running: DirectorButton { label: "Apply"; clicked => { root.send("approve"); } }
+            if root.running: DirectorButton { label: "Skip"; clicked => { root.send("skip"); } }
+            if root.running: DirectorButton { label: root.paused ? "Resume" : "Pause"; clicked => { root.send("pause"); } }
+            if root.running: DirectorButton { label: "Stop"; clicked => { root.send("stop"); } }
+            DirectorButton { label: "Undo step"; clicked => { root.send("undo"); } }
+            DirectorButton { label: "Undo run"; clicked => { root.send("rollback"); } }
+        }
+        Text { text: root.status == "" ? "Import your assets into Media. Review each edit before it reaches the timeline." : root.status; overflow: elide; color: Theme.fg-muted; font-size: 12px; }
+    }
+}

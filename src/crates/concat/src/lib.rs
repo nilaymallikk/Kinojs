@@ -2433,6 +2433,9 @@ fn start(project: Option<std::path::PathBuf>, smoke: Smoke) -> Result<(), slint:
     }));
 
     // ── the dialogs ──
+    app.on_direct(on_window!(|state, op: SharedString, provider: SharedString, model: SharedString, style: SharedString, prompt: SharedString, review: bool| {
+        state.direct(&op,&provider,&model,&style,&prompt,review);
+    }));
     app.on_export_clicked(on_window!(|state| {
         state.handle(Msg::Export(ExportMsg::Open));
     }));

@@ -62,6 +62,7 @@ fn colour_of_showing(doc: &Doc) -> model::ColorSpace {
     })
 }
 
+mod director;
 mod backdrop;
 mod beats;
 mod crop;
@@ -1093,6 +1094,7 @@ pub struct Studio {
     pub library: [LibraryView; 4],
 
     // ── the edit ──
+    director: director::Director,
     pub session: Option<Session>,
     /// A copy of the document a gesture is changing. `doc()` reads it
     /// while it exists; a command replaces it.
@@ -3046,6 +3048,7 @@ impl Studio {
         let mut studio = Self {
             prefs,
             library: Default::default(),
+            director: Default::default(),
             session: None,
             echo: None,
             document: Document::default(),
