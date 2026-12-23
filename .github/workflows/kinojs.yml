@@ -29,6 +29,12 @@ jobs:
       - run: python3 -B -m unittest discover director
       - run: scripts/kinojs-appimage.sh
       - run: xvfb-run -a dist/Kinojs-x86_64.AppImage --appimage-extract-and-run --smoke
+      - name: Smoke test live AI Director review, rollback, redo and MP4 export
+        run: |
+          sudo apt-get install -y ffmpeg
+          tmp=$(mktemp -d)
+          ffmpeg -v error -f lavfi -i testsrc2=size=640x360:rate=30 -f lavfi -i sine=frequency=426 -t 2 -c:v libx264 -pix_fmt yuv420p -c:a aac "$tmp/fixture.mp4"
+          KINO_SMOKE_DIRECTOR=1 xvfb-run -a dist/Kinojs-x86_64.AppImage --appimage-extract-and-run --smoke-export "$tmp/fixture.mp4"
       - uses: actions/upload-artifact@v4
         with:
           name: Kinojs-x86_64
