@@ -1,7 +1,5 @@
 # Kinojs
 
-Kinojs is a Rust-first documentary and explainer video editor maintained by [Nilay Mallik](https://github.com/nilaymallikk).
-
 The native desktop editor uses Rust, Slint, wgpu and FFmpeg. Python 3 runs the optional AI Director planner. Kinojs targets Fedora first and ships as an **x86_64 AppImage**.
 
 ![Kinojs on Fedora showing the Socrates documentary, media bin, layered timeline and transform inspector](docs/images/kinojs-socrates.png)
