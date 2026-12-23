@@ -4,8 +4,6 @@ The native desktop editor uses Rust, Slint, wgpu and FFmpeg. Python 3 runs the o
 
 ![Kinojs on Fedora showing the Socrates documentary, media bin, layered timeline and transform inspector](docs/images/kinojs-socrates.png)
 
-*Editing a 48-second sequence from the Socrates documentary on Fedora. Eight video clips, four image overlays and a separate audio track are editable on the timeline.*
-
 ## Try the native editor
 
 Download the [x86_64 AppImage](https://github.com/nilaymallikk/Kinojs/raw/refs/heads/main/release/Kinojs-x86_64.AppImage) and [checksum](release/SHA256SUMS) built from [this source snapshot](https://github.com/nilaymallikk/Kinojs/tree/c9603ab2cd01e4ff26a2c42b6526141614bfd4fb). The [previous Electron editor](https://github.com/nilaymallikk/Kinojs/tree/43c573557d7dc19e4663188401e7b13d7271a657) is archived under `v0.1.0`. If downloaded through Git LFS, run `git lfs pull` first. Make the AppImage executable and launch it from your file manager. Python 3 is required for Director. A system FFmpeg executable is required for the optional thumbnail preview.
